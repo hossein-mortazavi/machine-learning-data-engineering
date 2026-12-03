@@ -1,0 +1,34 @@
+{
+  "model_file": "artifacts/model/model.joblib",
+  "model_type": "scikit-learn Pipeline: median imputation + standard scaling + balanced logistic regression",
+  "target": "is_churn",
+  "input_features": [
+    "customer_tenure_months",
+    "monthly_charges",
+    "support_tickets_90d",
+    "late_payments_12m",
+    "contract_type_month_to_month",
+    "contract_type_one_year",
+    "contract_type_two_year",
+    "contract_type_nan",
+    "internet_service_dsl",
+    "internet_service_fiber",
+    "internet_service_none",
+    "internet_service_nan",
+    "payment_method_bank_transfer",
+    "payment_method_credit_card",
+    "payment_method_electronic_check",
+    "payment_method_nan"
+  ],
+  "training_rows": 4800,
+  "test_rows": 1200,
+  "random_seed": 42,
+  "python_packages": [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "joblib",
+    "matplotlib"
+  ],
+  "warning": "Load joblib files only from trusted sources. Retrain with your own data before production use."
+}
