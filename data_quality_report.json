@@ -1,0 +1,128 @@
+{
+  "report_name": "Feature Dataset Quality Report",
+  "dataset_path": "data/features/features.csv",
+  "dataset_type": "synthetic",
+  "row_count": 6000,
+  "column_count": 17,
+  "duplicate_rows": 0,
+  "target_column": "is_churn",
+  "target_class_distribution": {
+    "0": 4592,
+    "1": 1408
+  },
+  "columns": {
+    "customer_tenure_months": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 72
+    },
+    "monthly_charges": {
+      "dtype": "float64",
+      "missing_count": 72,
+      "missing_percentage": 1.2,
+      "unique_values": 4171
+    },
+    "support_tickets_90d": {
+      "dtype": "float64",
+      "missing_count": 48,
+      "missing_percentage": 0.8,
+      "unique_values": 8
+    },
+    "late_payments_12m": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 7
+    },
+    "is_churn": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    },
+    "contract_type_month_to_month": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    },
+    "contract_type_one_year": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    },
+    "contract_type_two_year": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    },
+    "contract_type_nan": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 1
+    },
+    "internet_service_dsl": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    },
+    "internet_service_fiber": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    },
+    "internet_service_none": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    },
+    "internet_service_nan": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 1
+    },
+    "payment_method_bank_transfer": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    },
+    "payment_method_credit_card": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    },
+    "payment_method_electronic_check": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    },
+    "payment_method_nan": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2
+    }
+  },
+  "checks": {
+    "target_has_nulls": false,
+    "target_values_valid": true,
+    "all_feature_columns_numeric": true,
+    "duplicate_rows_check": "passed"
+  },
+  "overall_status": "passed_with_missing_values_handled_by_training_pipeline",
+  "limitations": [
+    "Synthetic data only.",
+    "Missing values are intentionally included in selected source columns and imputed by the model pipeline."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "report_name": "Feature Drift Monitoring Report",
+  "reference_dataset": "data/features/features.csv (reference sample)",
+  "current_dataset": "simulated current batch (50% sample with deliberate distribution shift)",
+  "method": "Population Stability Index (PSI), numeric features",
+  "thresholds": {
+    "stable": "PSI < 0.10",
+    "warning": "0.10 <= PSI < 0.20",
+    "drift_detected": "PSI >= 0.20"
+  },
+  "features": {
+    "customer_tenure_months": {
+      "psi": 0.0018,
+      "status": "stable"
+    },
+    "monthly_charges": {
+      "psi": 0.3162,
+      "status": "drift_detected"
+    },
+    "support_tickets_90d": {
+      "psi": 0.0259,
+      "status": "stable"
+    },
+    "late_payments_12m": {
+      "psi": 0.001,
+      "status": "stable"
+    }
+  },
+  "overall_status": "drift_detected",
+  "limitations": [
+    "Drift is intentionally simulated for demonstration.",
+    "Categorical drift and statistical significance tests are not included."
+  ]
+}
