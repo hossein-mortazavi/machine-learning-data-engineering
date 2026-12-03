@@ -1,6 +1,6 @@
 # Machine Learning Data Engineering Pipeline
 
-An end-to-end Machine Learning Data Engineering project focused on building reliable data pipelines for machine learning workflows.
+ Machine Learning Data Engineering project focused on building reliable data pipelines for machine learning workflows.
 
 This project demonstrates how raw data can be ingested, validated, transformed, and prepared for machine learning model training. It also includes data quality checks, model evaluation, pipeline monitoring, and data drift detection.
 
