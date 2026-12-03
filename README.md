@@ -1,181 +1,296 @@
-#  Machine Learning Data Engineering Platform
+# Machine Learning Data Engineering Pipeline
 
-A reproducible portfolio project demonstrating how to build and operate a machine-learning data pipeline: synthetic source data → validation → feature engineering → model training → prediction-ready artifacts → data/drift monitoring.
+An end-to-end Machine Learning Data Engineering project focused on building reliable data pipelines for machine learning workflows.
 
-## What this project demonstrates
+This project demonstrates how raw data can be ingested, validated, transformed, and prepared for machine learning model training. It also includes data quality checks, model evaluation, pipeline monitoring, and data drift detection.
 
-- **Data engineering:** ingestion, schema checks, data quality rules, transformation, feature pipelines and reproducible outputs.
-- **ML engineering interface:** train/test split, model training, evaluation, serialized model and feature contract.
-- **Operational thinking:** run metadata, structured logs, drift monitoring, failure-on-invalid-data behavior and automated tests.
-- **Orchestration:** an Apache Airflow DAG is included as an integration example.
-- **Distributed processing:** an optional PySpark implementation is included for larger input volumes.
-- **Cloud orchestration:** an Azure Data Factory pipeline template is included as a starting point; configure linked services and credentials in your own Azure subscription before deployment.
+## Project Overview
+
+Machine learning models depend on reliable and high-quality data. Incorrect, incomplete, or changing data can negatively affect model performance and pipeline reliability.
+
+This project demonstrates a structured workflow to address these challenges through:
+
+- Automated data generation and ingestion
+- Data validation and quality checks
+- Data transformation and feature engineering
+- Machine learning model training and evaluation
+- Data drift monitoring using Population Stability Index (PSI)
+- Pipeline metadata and reporting
+
+**Note:** This project uses synthetic data for demonstration and portfolio purposes. It does not represent a production deployment or verified business results.
 
 ## Architecture
 
 ```text
-Synthetic source generator
-          |
-          v
-data/raw/customers.csv
-          |
-          v
-Ingestion + schema / quality validation
-          |
-          v
-Cleaned dataset (data/processed/)
-          |
-          v
-Feature engineering + feature contract
-          |
-          +--------------------+
-          |                    |
-          v                    v
-Model training           Drift monitoring
-          |                    |
-          v                    v
-artifacts/model.joblib   reports/drift_report.json
-          |
-          v
-Evaluation + run metadata
+Synthetic Data Sources
+        |
+        v
+Data Ingestion
+        |
+        v
+Data Validation
+        |
+        v
+Data Transformation
+        |
+        v
+Feature Engineering
+        |
+        v
+ML Model Training
+        |
+        v
+Model Evaluation
+        |
+        v
+Data Drift Monitoring
+        |
+        v
+Reports & Artifacts
 ```
 
-## Repository layout
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python, SQL |
+| Data Processing | Pandas, Apache Spark, PySpark |
+| Machine Learning | Scikit-learn |
+| Data Engineering | ETL, Data Validation, Feature Engineering |
+| Orchestration | Apache Airflow |
+| Cloud Template | Azure Data Factory |
+| Containerization | Docker, Docker Compose |
+| Testing | Pytest |
+| CI/CD | GitHub Actions |
+| Monitoring | Data Quality Checks, PSI Drift Detection |
+
+## Project Structure
 
 ```text
-.
+ml-data-engineering-portfolio/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── artifacts/
+│   └── model.joblib
+│
 ├── config/
 │   └── settings.yaml
+│
 ├── data/
-│   ├── raw/.gitkeep
-│   └── processed/.gitkeep
+│   ├── raw/
+│   │   └── customers.csv
+│   └── processed/
+│       └── features.csv
+│
 ├── dags/
 │   └── ml_data_pipeline.py
+│
 ├── infra/
 │   └── adf_pipeline_template.json
-├── reports/.gitkeep
-├── artifacts/.gitkeep
-├── src/ml_pipeline/
-│   ├── __init__.py
-│   ├── generate_data.py
-│   ├── validation.py
-│   ├── features.py
-│   ├── train.py
-│   ├── monitor.py
-│   ├── pipeline.py
-│   └── spark_transform.py
+│
+├── reports/
+│   ├── metrics.json
+│   ├── drift_report.json
+│   └── run_metadata.json
+│
+├── src/
+│   └── ml_pipeline/
+│       ├── generate_data.py
+│       ├── validation.py
+│       ├── features.py
+│       ├── train.py
+│       ├── monitor.py
+│       ├── pipeline.py
+│       └── spark_transform.py
+│
 ├── tests/
 │   ├── test_validation.py
 │   └── test_features.py
+│
 ├── Dockerfile
 ├── docker-compose.yml
 ├── Makefile
-├── requirements.txt
-└── .github/workflows/ci.yml
+├── pyproject.toml
+└── requirements.txt
 ```
 
-## Run locally (recommended first run)
+## Pipeline Workflow
 
-Requirements: Docker Desktop + Docker Compose, or Python 3.11+.
+### 1. Data Generation and Ingestion
 
-### Option A — Docker
+Generate synthetic customer data to simulate a real-world data source.
+
+The generated data is used as the input for the data engineering pipeline.
+
+### 2. Data Validation
+
+Validate incoming data before processing.
+
+The validation process includes:
+
+- Checking required columns
+- Detecting missing values
+- Identifying invalid records
+- Checking data types
+- Validating data quality rules
+
+### 3. Data Transformation
+
+Clean and transform raw data into a structured format suitable for machine learning.
+
+### 4. Feature Engineering
+
+Create relevant features from the processed dataset to prepare the data for model training.
+
+### 5. Model Training and Evaluation
+
+Train a machine learning model using Scikit-learn.
+
+Evaluate model performance using:
+
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+- ROC AUC
+
+Actual evaluation results are stored in `reports/metrics.json`.
+
+### 6. Data Drift Monitoring
+
+Monitor changes in feature distributions using Population Stability Index (PSI).
+
+The drift report helps identify potential changes between reference and current data distributions.
+
+The results are stored in `reports/drift_report.json`.
+
+## Generated Outputs
+
+After running the pipeline, the following files are generated:
+
+| File | Description |
+|---|---|
+| `data/processed/features.csv` | Processed dataset with engineered features |
+| `artifacts/model.joblib` | Trained machine learning model |
+| `reports/metrics.json` | Model evaluation metrics |
+| `reports/drift_report.json` | Feature drift monitoring results |
+| `reports/run_metadata.json` | Pipeline execution metadata |
+
+## Installation and Execution
+
+### Prerequisites
+
+- Python 3.10 or later
+- pip
+- Git
+
+Docker is optional if you want to run the project using containers.
+
+### 1. Clone the Repository
 
 ```bash
-docker compose build
-docker compose run --rm pipeline
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+
+cd YOUR_REPOSITORY
 ```
 
-The pipeline creates:
-- `data/raw/customers.csv`
-- `data/processed/features.csv`
-- `artifacts/model.joblib`
-- `reports/metrics.json`
-- `reports/drift_report.json`
-- `reports/run_metadata.json`
-
-### Option B — Python virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
-# macOS/Linux
-source .venv/bin/activate
-# Windows PowerShell
-# .venv\Scripts\Activate.ps1
+```
 
+Activate it:
+
+**Linux / macOS**
+
+```bash
+source .venv/bin/activate
+```
+
+**Windows**
+
+```bash
+.venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 pip install -e .
+```
+
+### 4. Run the Pipeline
+
+```bash
 python -m ml_pipeline.pipeline
-pytest -q
 ```
 
-## Pipeline stages
+After successful execution, check the `data/processed/`, `artifacts/`, and `reports/` directories for generated outputs.
 
-1. **Generate source data:** deterministic synthetic customer churn-like data with a configurable seed.
-2. **Validate:** required columns, nulls, duplicate identifiers, numeric ranges and target values. Invalid input fails fast.
-3. **Engineer features:** derive tenure bands and usage ratios; encode categorical columns; persist the exact feature column contract.
-4. **Train and evaluate:** stratified split, preprocessing pipeline, Random Forest classifier and standard classification metrics.
-5. **Monitor:** compare current feature distributions with a reference sample using Population Stability Index (PSI). PSI is a practical alert signal, not proof of model degradation.
-6. **Record run metadata:** timestamp, row count, feature count and evaluation metrics.
+## Run with Docker
 
-## Quality and testing
+Build and run the pipeline:
 
 ```bash
-pytest -q
+docker compose run --rm pipeline
 ```
 
-The tests cover schema/data-quality failures and deterministic feature engineering. The GitHub Actions workflow runs tests on pushes and pull requests.
+Make sure Docker Desktop or Docker Engine is running before executing the command.
 
-## Airflow
+## Testing
 
-`dags/ml_data_pipeline.py` shows a three-task orchestration pattern. It expects the project package and dependencies to be installed in the Airflow worker environment. For a production deployment, use a pinned Airflow image, a secrets backend, remote artifact storage, retries, alerting and idempotent task boundaries.
-
-## PySpark
-
-`src/ml_pipeline/spark_transform.py` provides an optional distributed transformation example. Install the `spark` extra (`pip install -e ".[spark]"`) and run it with a Spark installation:
+Run the automated tests:
 
 ```bash
-spark-submit src/ml_pipeline/spark_transform.py \
-  --input data/raw/customers.csv \
-  --output data/processed/spark_features
+pytest
 ```
 
-The main Docker quick-start deliberately uses the lightweight pandas path so it is easy to reproduce on a laptop.
+The tests cover data validation and feature engineering components.
 
-## Azure Data Factory
+## Additional Components
 
-`infra/adf_pipeline_template.json` is a **template**, not a deploy-ready Azure resource. In Azure Data Factory Studio:
-1. Create and configure linked services for your storage and compute.
-2. Replace all `REPLACE_*` placeholders.
-3. Configure dataset paths and authentication using managed identity where possible.
-4. Validate, debug and publish in a non-production resource group first.
+**Apache Airflow**
 
-Never commit account keys, passwords, SAS tokens or other secrets.
+An example DAG is provided in `dags/ml_data_pipeline.py` to demonstrate workflow orchestration.
 
-## Benchmarking honestly
+**Apache Spark / PySpark**
 
-To investigate throughput, run the same transformation on increasing row counts and record:
-- input rows and file size
-- wall-clock duration
-- machine CPU/RAM and Python/Spark versions
-- number of runs and median duration
+An optional Spark transformation example is included in `src/ml_pipeline/spark_transform.py`.
 
-Do not claim a 5× speedup unless you compare a defined baseline and optimized implementation under the same conditions. Likewise, do not copy the résumé percentages into this README as project outcomes unless your own experiments support them.
+**Azure Data Factory**
 
-## Production hardening roadmap
+A pipeline template is provided in `infra/adf_pipeline_template.json` as a starting point for cloud orchestration.
 
-- Store raw and curated data in object storage with partitioning and retention policies.
-- Add a data catalog, schema-version compatibility and lineage.
-- Add unit, integration, contract and end-to-end tests.
-- Add model registry, model validation gates and rollback.
-- Persist monitoring history and alert on sustained drift.
-- Use secrets management, least-privilege identity, encryption and audit logs.
-- Add backfills, late-arriving data handling, retries and dead-letter/quarantine paths.
-- Deploy infrastructure through Terraform/Bicep and promote dev → staging → production.
+These components are examples and templates; they should not be considered deployed or production-verified integrations.
 
-## Suggested GitHub repository description
+## Project Goals
 
-`End-to-end ML data engineering pipeline with data validation, feature engineering, model training, drift monitoring, Airflow orchestration, optional PySpark and Azure Data Factory template.`
+This project demonstrates practical knowledge of:
 
-## Suggested LinkedIn/GitHub project summary
+- Building automated ETL pipelines
+- Data ingestion and transformation
+- Data quality and validation
+- Feature engineering
+- Machine learning data preparation
+- Model training and evaluation
+- Data drift monitoring
+- Workflow orchestration
+- Docker-based execution
+- Automated testing and CI workflows
 
-Built a reproducible machine-learning data pipeline that generates source data, validates data quality, engineers features, trains and evaluates a model, and monitors feature drift. Included automated tests, Docker-based execution, an Airflow DAG example, optional PySpark processing and an Azure Data Factory template. Synthetic data is used so the workflow can be reproduced without access to private customer data.
+## Project Status
+
+This repository is a portfolio project and a practical demonstration of Machine Learning Data Engineering concepts.
+
+The data is synthetic, and the included integrations and templates have different levels of implementation. Review the individual components and execution results before treating them as production-ready.
+
+---
+
+**Author:** Hossein Mortazavi
+
+**Focus:** Data Engineering · Python Engineering · Machine Learning Data Pipelines
