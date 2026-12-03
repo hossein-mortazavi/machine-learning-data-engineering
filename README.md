@@ -2,8 +2,6 @@
 
 A reproducible portfolio project demonstrating how to build and operate a machine-learning data pipeline: synthetic source data → validation → feature engineering → model training → prediction-ready artifacts → data/drift monitoring.
 
-> **Portfolio integrity:** this repository generates synthetic data. Any performance figures in the résumé bullets are personal claims and are **not** represented here as measured results. Run the benchmark and tests yourself, then publish only measurements you can reproduce.
-
 ## What this project demonstrates
 
 - **Data engineering:** ingestion, schema checks, data quality rules, transformation, feature pipelines and reproducible outputs.
