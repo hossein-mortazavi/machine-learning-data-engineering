@@ -1,4 +1,4 @@
-# End-to-End Machine Learning Data Engineering Platform
+#  Machine Learning Data Engineering Platform
 
 A reproducible portfolio project demonstrating how to build and operate a machine-learning data pipeline: synthetic source data → validation → feature engineering → model training → prediction-ready artifacts → data/drift monitoring.
 
